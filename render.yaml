@@ -28,8 +28,7 @@ services:
         value: "False"
       - key: SITE_DOMAIN
         value: black-elixir.cz
-      - key: SITE_WHATSAPP
-        value: "+420607365598"
+      # SITE_WHATSAPP removed 2026-12-08: numbers hard-coded in phone_constants.py
       - key: WEB_CONCURRENCY
         value: "2"
       - key: CLOUDINARY_URL

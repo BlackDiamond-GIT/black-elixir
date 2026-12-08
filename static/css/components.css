@@ -533,3 +533,63 @@ a.slot-chip {
   font-size: 0.8125rem; color: var(--text-muted);
   padding: 7px 0; border-top: 1px solid var(--border);
 }
+
+/* ============================================================
+   STUDIO CHOOSER DIALOG
+   ============================================================ */
+.studio-chooser {
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg, 12px);
+  background: var(--surface-1, #1a1a1a);
+  color: var(--text);
+  padding: 0;
+  max-width: 420px;
+  width: calc(100% - 2rem);
+  box-shadow: 0 20px 60px rgba(0,0,0,.7);
+}
+.studio-chooser::backdrop {
+  background: rgba(0,0,0,.65);
+  backdrop-filter: blur(4px);
+}
+.studio-chooser__inner {
+  position: relative;
+  padding: var(--sp-6, 2rem);
+}
+.studio-chooser__close {
+  position: absolute; top: 1rem; right: 1rem;
+  background: none; border: none; cursor: pointer;
+  color: var(--text-muted); padding: 6px;
+  border-radius: var(--r-sm, 4px);
+  transition: color var(--t);
+}
+.studio-chooser__close:hover,
+.studio-chooser__close:focus-visible { color: var(--text); outline: 2px solid var(--accent); }
+.studio-chooser__title {
+  font-family: var(--f-head, serif);
+  font-size: 1.3rem; font-weight: 500;
+  margin: 0 0 var(--sp-4, 1.5rem) 0;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+.studio-chooser__options {
+  display: flex; flex-direction: column; gap: .75rem;
+}
+.studio-chooser__option {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem !important;
+  text-decoration: none !important;
+}
+.studio-chooser__street { font-weight: 600; }
+.studio-chooser__phone  { opacity: .8; font-size: .9rem; white-space: nowrap; }
+
+/* On narrow screens, stack street name above number so neither clips */
+@media (max-width: 440px) {
+  .studio-chooser__option {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .25rem;
+  }
+}

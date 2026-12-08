@@ -1,4 +1,4 @@
-{% load i18n %}
+﻿{% load i18n %}
 {% with rm=request.resolver_match %}
 <nav class="mobile-bar" aria-label="{% trans 'Quick navigation' %}">
   <a href="{% url 'pages:massages' %}"
@@ -11,6 +11,9 @@
   </a>
   <a href="{% url 'booking_clicks:whatsapp_general' %}?placement=mobile_bar_book"
      class="mobile-bar__item mobile-bar__item--cta"
+     data-chooser
+     data-chooser-soukenicka="{% url 'booking_clicks:whatsapp_general' %}?placement=mobile_bar_book&studio=soukenicka"
+     data-chooser-opletalova="{% url 'booking_clicks:whatsapp_general' %}?placement=mobile_bar_book&studio=opletalova"
      rel="noopener noreferrer">
     <span class="mobile-bar__label">{% trans "Booking" %}</span>
   </a>

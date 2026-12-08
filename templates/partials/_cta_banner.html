@@ -1,11 +1,16 @@
-{% load i18n %}
+﻿{% load i18n %}
 <section class="cta-section">
   <div class="container--xs">
     <p class="s-eyebrow cta-section__eyebrow">Black Elixir</p>
     <h2 class="s-title">{% trans "Ready to Relax?" %}</h2>
     <p class="s-desc">{% trans "Book your massage today and invest time in yourself." %}</p>
     <div class="btn-wrap">
-      <a href="{% url 'booking_clicks:whatsapp_general' %}?placement=cta_banner" class="btn btn--primary" rel="noopener noreferrer">{% trans "Book Online" %}</a>
+      <a href="{% url 'booking_clicks:whatsapp_general' %}?placement=cta_banner"
+         class="btn btn--primary"
+         data-chooser
+         data-chooser-soukenicka="{% url 'booking_clicks:whatsapp_general' %}?placement=cta_banner&studio=soukenicka"
+         data-chooser-opletalova="{% url 'booking_clicks:whatsapp_general' %}?placement=cta_banner&studio=opletalova"
+         rel="noopener noreferrer">{% trans "Book Online" %}</a>
     </div>
   </div>
 </section>

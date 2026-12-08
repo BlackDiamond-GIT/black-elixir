@@ -1,4 +1,4 @@
-{% load i18n %}
+﻿{% load i18n %}
 <nav class="nav">
   <a href="{% url 'pages:home' %}" class="nav__logo" aria-label="Black Elixir Spa">
     Black <span>Elixir</span>
@@ -13,8 +13,15 @@
   </ul>
 
   <div class="nav__right">
+    <div class="nav__phones">
+      <a href="tel:+420778622334" class="nav__phone">Soukenická +420&nbsp;778&nbsp;622&nbsp;334</a>
+      <a href="tel:+420797669633" class="nav__phone">Opletalova +420&nbsp;797&nbsp;669&nbsp;633</a>
+    </div>
     <a href="{% url 'booking_clicks:whatsapp_general' %}?placement=header_wa"
        class="nav__wa"
+       data-chooser
+       data-chooser-soukenicka="{% url 'booking_clicks:whatsapp_general' %}?placement=header_wa&studio=soukenicka"
+       data-chooser-opletalova="{% url 'booking_clicks:whatsapp_general' %}?placement=header_wa&studio=opletalova"
        aria-label="{% trans 'WhatsApp' %}"
        rel="noopener noreferrer">
       <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -26,7 +33,12 @@
       <a href="{{ lang.url }}" class="lang-btn{% if lang.active %} active{% endif %}" lang="{{ lang.code }}">{{ lang.code|upper }}</a>
       {% endfor %}
     </div>
-    <a href="{% url 'booking_clicks:whatsapp_general' %}?placement=nav_book" class="btn btn--primary btn--sm nav-res-btn" rel="noopener noreferrer">{% trans "Booking" %}</a>
+    <a href="{% url 'booking_clicks:whatsapp_general' %}?placement=nav_book"
+       class="btn btn--primary btn--sm nav-res-btn"
+       data-chooser
+       data-chooser-soukenicka="{% url 'booking_clicks:whatsapp_general' %}?placement=nav_book&studio=soukenicka"
+       data-chooser-opletalova="{% url 'booking_clicks:whatsapp_general' %}?placement=nav_book&studio=opletalova"
+       rel="noopener noreferrer">{% trans "Booking" %}</a>
     <button type="button" class="nav__hamburger" aria-label="Menu">
       <span></span>
       <span></span>
@@ -46,7 +58,12 @@
       <a href="{% url 'pages:prices' %}" class="mob-link">{% trans "Prices" %}</a>
       <a href="{% url 'blog:list' %}" class="mob-link">{% trans "Blog" %}</a>
       <a href="{% url 'pages:contacts' %}" class="mob-link">{% trans "Contact" %}</a>
-      <a href="{% url 'booking_clicks:whatsapp_general' %}?placement=mobile_menu_book" class="btn btn--primary mobile-menu__cta" rel="noopener noreferrer">{% trans "Booking" %}</a>
+      <a href="{% url 'booking_clicks:whatsapp_general' %}?placement=mobile_menu_book"
+         class="btn btn--primary mobile-menu__cta"
+         data-chooser
+         data-chooser-soukenicka="{% url 'booking_clicks:whatsapp_general' %}?placement=mobile_menu_book&studio=soukenicka"
+         data-chooser-opletalova="{% url 'booking_clicks:whatsapp_general' %}?placement=mobile_menu_book&studio=opletalova"
+         rel="noopener noreferrer">{% trans "Booking" %}</a>
     </div>
     <div class="mobile-menu__info">
       <p class="mobile-menu__info-label">{% trans "Information" %}</p>

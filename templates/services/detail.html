@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+﻿{% extends 'base.html' %}
 {% load i18n static seo_tags %}
 
 {% block seo_title %}{{ service_name }} — Black Elixir Spa{% endblock %}
@@ -43,7 +43,12 @@
           <span class="detail-meta__item">{% price_display service.base_price show_all=True %}</span>
         </div>
         <div class="detail-actions detail-actions--hero">
-          <a href="{% url 'booking_clicks:whatsapp_general' %}?placement=service_detail_hero" class="btn btn--primary" rel="noopener noreferrer">{% trans 'Book Now' %}</a>
+          <a href="{% url 'booking_clicks:whatsapp_general' %}?placement=service_detail_hero"
+             class="btn btn--primary"
+             data-chooser
+             data-chooser-soukenicka="{% url 'booking_clicks:whatsapp_general' %}?placement=service_detail_hero&studio=soukenicka"
+             data-chooser-opletalova="{% url 'booking_clicks:whatsapp_general' %}?placement=service_detail_hero&studio=opletalova"
+             rel="noopener noreferrer">{% trans 'Book Now' %}</a>
           <a href="{% url 'pages:prices' %}" class="btn btn--ghost">{% trans 'Full price list' %}</a>
         </div>
       </div>
@@ -91,7 +96,12 @@
     {% endif %}
 
     <div class="detail-actions reveal vis">
-      <a href="{% url 'booking_clicks:whatsapp_general' %}?placement=service_detail_cta" class="btn btn--primary" rel="noopener noreferrer">{% trans 'Book Online' %}</a>
+      <a href="{% url 'booking_clicks:whatsapp_general' %}?placement=service_detail_cta"
+         class="btn btn--primary"
+         data-chooser
+         data-chooser-soukenicka="{% url 'booking_clicks:whatsapp_general' %}?placement=service_detail_cta&studio=soukenicka"
+         data-chooser-opletalova="{% url 'booking_clicks:whatsapp_general' %}?placement=service_detail_cta&studio=opletalova"
+         rel="noopener noreferrer">{% trans 'Book Online' %}</a>
       <a href="{% url 'pages:contacts' %}" class="btn btn--ghost">{% trans 'Contact' %}</a>
     </div>
   </div>

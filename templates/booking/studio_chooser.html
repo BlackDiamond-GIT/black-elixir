@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block seo_title %}{% trans "Choose a studio — Black Elixir Spa" %}{% endblock %}
+{% block meta_description %}{% trans "Choose your studio to book a massage at Black Elixir Spa." %}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container--xs" style="max-width:520px;margin:4rem auto;text-align:center">
+    <p class="s-eyebrow">Black Elixir</p>
+    <h1 class="s-title">{% trans "Choose a studio" %}</h1>
+    <div style="display:flex;flex-direction:column;gap:1rem;margin-top:2rem">
+      {% for studio in studios %}
+      <a href="{{ studio.chooser_url }}"
+         class="btn btn--primary"
+         rel="noopener noreferrer"
+         style="display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 1.5rem">
+        <span style="font-weight:600">{{ studio.street }}</span>
+        <span style="opacity:.8">{{ studio.phone }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

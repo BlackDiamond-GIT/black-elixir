@@ -6,7 +6,7 @@ from django.utils.html import format_html
 from apps.core.currency import format_price_czk, format_price_triple, normalize_currency
 from apps.core.i18n_utils import localized_field
 from apps.core.media_utils import media_field_url
-from apps.core.phone_constants import PHONE_MAIN
+from apps.core.phone_constants import PHONE_SOUKENICKA, PHONE_OPLETALOVA
 from apps.core.site_address import CLOSES, OPENS, POSTAL_CODE, STREET
 from apps.core.url_utils import absolute_reverse, language_path, strip_language_prefix
 from apps.pages.content import BLOG_IMAGES, MASSEUSE_IMAGES, SERVICE_IMAGES
@@ -222,7 +222,7 @@ def schema_local_business(context):
         'url': home_url,
         'image': f'{SITE_ORIGIN}/static/logo.svg',
         'description': 'Premium spa with massage services in Prague',
-        'telephone': PHONE_MAIN,
+        'telephone': [PHONE_SOUKENICKA, PHONE_OPLETALOVA],
         'email': 'info@black-elixir.cz',
         'address': {
             '@type': 'PostalAddress',
