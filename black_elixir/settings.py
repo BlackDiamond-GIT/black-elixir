@@ -62,6 +62,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'apps.core.middleware.PhoneScrubMiddleware',  # LAST: sees full body before compression
 ]
 
 ROOT_URLCONF = 'black_elixir.urls'
@@ -214,7 +215,10 @@ LOGGING = {
     'root': {'handlers': ['console'], 'level': 'INFO'},
 }
 
-SITE_WHATSAPP = config('SITE_WHATSAPP', default='+420607365598')
+# SITE_WHATSAPP removed 2026-12-08 — phone numbers are now hard-coded in
+# apps/core/phone_constants.py and must not come from env/admin/DB.
+# The two studio numbers (Soukenická 778 622 334, Opletalova 797 669 633)
+# are the only numbers that may appear on the website.
 
 from apps.core.unfold_config import UNFOLD  # noqa: E402
 

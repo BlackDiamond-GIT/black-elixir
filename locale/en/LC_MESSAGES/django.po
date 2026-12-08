@@ -86,8 +86,8 @@ msgid "Contact — Black Elixir Spa"
 msgstr "Contact — Black Elixir Spa"
 
 #: templates/contacts/index.html:5
-msgid "Find us in the heart of Prague at %(street)s. Phone: +420 607 365 598"
-msgstr "Find us in the heart of Prague at %(street)s. Phone: +420 607 365 598"
+msgid "Find us in the heart of Prague at %(street)s. Soukenická: +420 778 622 334, Opletalova: +420 797 669 633"
+msgstr "Find us in the heart of Prague at %(street)s. Soukenická: +420 778 622 334, Opletalova: +420 797 669 633"
 
 #: templates/contacts/index.html:8 templates/contacts/index.html:10
 #: templates/faq/index.html:36 templates/partials/_footer.html:27
@@ -686,3 +686,19 @@ msgstr "Book"
 #: templates/schedule/partials/_week_section.html:16
 msgid "Night shift"
 msgstr "Night shift"
+
+#: templates/booking/studio_chooser.html
+msgid "Choose a studio — Black Elixir Spa"
+msgstr "Choose a studio — Black Elixir Spa"
+
+#: templates/booking/studio_chooser.html
+msgid "Choose your studio to book a massage at Black Elixir Spa."
+msgstr "Choose your studio to book a massage at Black Elixir Spa."
+
+#: templates/booking/studio_chooser.html templates/partials/_studio_chooser.html
+msgid "Choose a studio"
+msgstr "Choose a studio"
+
+#: templates/partials/_studio_chooser.html
+msgid "Close"
+msgstr "Close"

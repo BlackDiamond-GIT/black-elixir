@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+﻿{% extends 'base.html' %}
 {% load i18n static seo_tags %}
 
 {% block seo_title %}{% trans "Massage & Relaxation — Black Elixir Spa" %}{% endblock %}
@@ -20,7 +20,12 @@
     </h1>
     <p class="hero__subtitle" style="margin-top:var(--sp-3)">{% trans "Indulge in the luxury of professional massage in a private, elegant setting. Our masseuses care for your body and mind." %}</p>
     <div class="hero__actions">
-      <a href="{% url 'booking_clicks:whatsapp_general' %}?placement=hero_cta" class="btn btn--primary" rel="noopener noreferrer">{% trans "Book Now" %}</a>
+      <a href="{% url 'booking_clicks:whatsapp_general' %}?placement=hero_cta"
+         class="btn btn--primary"
+         data-chooser
+         data-chooser-soukenicka="{% url 'booking_clicks:whatsapp_general' %}?placement=hero_cta&studio=soukenicka"
+         data-chooser-opletalova="{% url 'booking_clicks:whatsapp_general' %}?placement=hero_cta&studio=opletalova"
+         rel="noopener noreferrer">{% trans "Book Now" %}</a>
       <a href="{% url 'pages:massages' %}" class="btn btn--ghost">{% trans "Our Massages" %}</a>
     </div>
   </div>

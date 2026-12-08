@@ -353,8 +353,8 @@ msgstr "Вимагати підтвердження віку"
 msgid "WhatsApp number (no +, no spaces)"
 msgstr "Номер WhatsApp (без + і пробілів)"
 
-msgid "e.g. 420607365598 — used in wa.me/ links"
-msgstr "наприклад 420607365598 — використовується в посиланнях wa.me/"
+msgid "e.g. 420778622334 / 420797669633 — used in wa.me/ links"
+msgstr "наприклад 420778622334 / 420797669633 — використовується в посиланнях wa.me/"
 
 msgid "Apple/Google Maps link displayed on the contacts page"
 msgstr "Посилання Apple/Google Maps, що відображається на сторінці контактів"
@@ -1452,3 +1452,19 @@ msgstr "Натисніть вільний слот, щоб перейти до �
 #: templates/schedule/index.html:20
 msgid "Available"
 msgstr "Вільно"
+
+#: templates/booking/studio_chooser.html
+msgid "Choose a studio — Black Elixir Spa"
+msgstr "Оберіть студію — Black Elixir Spa"
+
+#: templates/booking/studio_chooser.html
+msgid "Choose your studio to book a massage at Black Elixir Spa."
+msgstr "Оберіть студію для запису на масаж у Black Elixir Spa."
+
+#: templates/booking/studio_chooser.html templates/partials/_studio_chooser.html
+msgid "Choose a studio"
+msgstr "Оберіть студію"
+
+#: templates/partials/_studio_chooser.html
+msgid "Close"
+msgstr "Закрити"

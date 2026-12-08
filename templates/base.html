@@ -1,4 +1,4 @@
-{% load i18n static seo_tags %}
+﻿{% load i18n static seo_tags %}
 <!DOCTYPE html>
 <html lang="{{ LANGUAGE_CODE }}" data-accent="rose" data-font="dm" data-density="comfortable">
 <head>
@@ -66,8 +66,60 @@
   {% include 'partials/_disclaimer.html' %}
   {% include 'partials/_footer.html' %}
   {% include 'partials/_mobile_bar.html' %}
-  
+  {% include 'partials/_studio_chooser.html' %}
+
   <script src="{% static 'js/main.js' %}"></script>
   {% block extra_js %}{% endblock %}
+  <script>
+  /* Studio chooser — intercepts [data-chooser] links and shows inline modal.
+     Without JS the link navigates to the full chooser page (no dependency on this script). */
+  (function () {
+    var dlg = document.getElementById('studio-chooser-dialog');
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+
+    var optionsEl = document.getElementById('chooser-options');
+    var closeBtn  = document.getElementById('chooser-close-btn');
+
+    function buildOptions(souksUrl, optUrl) {
+      optionsEl.innerHTML = '';
+      var items = [
+        { label: 'Soukenická', phone: '+420 778 622 334', url: souksUrl },
+        { label: 'Opletalova', phone: '+420 797 669 633', url: optUrl },
+      ];
+      items.forEach(function (item) {
+        var a = document.createElement('a');
+        a.href = item.url;
+        a.className = 'studio-chooser__option btn btn--primary';
+        a.rel = 'noopener noreferrer';
+        a.innerHTML =
+          '<span class="studio-chooser__street">' + item.label + '</span>' +
+          '<span class="studio-chooser__phone">' + item.phone + '</span>';
+        optionsEl.appendChild(a);
+      });
+    }
+
+    function open(souksUrl, optUrl) {
+      buildOptions(souksUrl, optUrl);
+      dlg.showModal();
+      closeBtn.focus();
+    }
+
+    function close() { dlg.close(); }
+
+    closeBtn.addEventListener('click', close);
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+    dlg.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); close(); } });
+
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest('[data-chooser]');
+      if (!el) return;
+      var sUrl = el.dataset.chooserSoukenicka;
+      var oUrl = el.dataset.chooserOpletalova;
+      if (!sUrl || !oUrl) return;
+      e.preventDefault();
+      open(sUrl, oUrl);
+    });
+  })();
+  </script>
 </body>
 </html>

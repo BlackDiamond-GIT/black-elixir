@@ -6,7 +6,7 @@ import urllib.parse
 
 from django.utils.translation import get_language
 
-from apps.core.phone_constants import PHONE_MAIN_WA
+from apps.core.phone_constants import STUDIOS_BY_KEY, PHONE_SOUKENICKA_WA
 
 
 def build_whatsapp_url(
@@ -14,11 +14,17 @@ def build_whatsapp_url(
     service_name: str = '',
     duration: str = '',
     lang: str | None = None,
+    studio: str = 'soukenicka',
 ) -> str:
-    """Build wa.me URL with pre-filled booking message."""
-    # Number is hard-coded per owner decision 2026-10-30; must not read from
-    # settings/env/DB/hub API.
-    number = PHONE_MAIN_WA
+    """Build wa.me URL with pre-filled booking message.
+
+    studio: 'soukenicka' (default, Soukenická) or 'opletalova' (Opletalova).
+    Numbers are hard-coded per owner decision 2026-12-08; must not read from
+    settings/env/DB/hub API.
+    """
+    studio_data = STUDIOS_BY_KEY.get(studio)
+    # If unknown studio key fall back to Soukenická (the site's own studio)
+    number = studio_data['wa'] if studio_data else PHONE_SOUKENICKA_WA
 
     if not lang:
         lang = get_language() or 'cs'
@@ -36,6 +42,8 @@ def build_whatsapp_url(
             message = 'Dobrý den, rád/a bych zarezervoval/a:\n' + '\n'.join(parts)
         elif lang == 'ru':
             message = 'Здравствуйте, хочу записаться:\n' + '\n'.join(parts)
+        elif lang == 'uk':
+            message = 'Добрий день, хочу записатися:\n' + '\n'.join(parts)
         else:
             message = 'Hello, I would like to book:\n' + '\n'.join(parts)
     else:

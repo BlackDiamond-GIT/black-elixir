@@ -160,7 +160,8 @@ function Footer({ lang, setPage }) {
           <h4 className="footer__heading">{t.footer.contact}</h4>
           <ul className="footer__links">
             <li><span className="footer__link" style={{cursor:'default'}}>VĂˇclavskĂ© nĂˇm. 12, Praha 1</span></li>
-            <li><span className="footer__link" style={{cursor:'default'}}>+420 607 365 598</span></li>
+            <li><span className="footer__link" style={{cursor:'default'}}>Soukenická +420 778 622 334</span></li>
+            <li><span className="footer__link" style={{cursor:'default'}}>Opletalova +420 797 669 633</span></li>
             <li><span className="footer__link" style={{cursor:'default'}}>info@black-elixir.cz</span></li>
             <li><span className="footer__link" style={{cursor:'default', fontSize:'0.75rem'}}>DennÄ› od 9:00 do 5:00 rĂˇno</span></li>
           </ul>
