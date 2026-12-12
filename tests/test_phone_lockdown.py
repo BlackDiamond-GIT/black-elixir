@@ -1,10 +1,10 @@
 ﻿"""
 Guard tests: phone number lockdown.
 
-Owner decision 2026-12-08: exactly two numbers may appear anywhere.
-  Soukenická — +420 778 622 334 (wa.me/420778622334)
+Owner decision 2026-12-12: exactly ONE number may appear anywhere.
   Opletalova — +420 797 669 633 (wa.me/420797669633)
 
+The Soukenická number +420 778 622 334 is retired and must not appear.
 The old number +420 607 365 598 must NOT appear anywhere on the website.
 +420 777 060 456 must NOT appear either.
 """
@@ -18,9 +18,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Exactly the two allowed digit sequences (no spaces, no +)
+# Exactly the one allowed digit sequence (no spaces, no +)
 ALLOWED = {
-    '420778622334',
     '420797669633',
 }
 
@@ -35,6 +34,7 @@ EXCLUDED_DIRS = {
     'media',
     'tests',          # guard-test assertions contain old numbers as "disallowed" strings
     '.pytest_cache',  # generated pytest cache — not source
+    'migrations',     # migrations may reference retired numbers for rewriting
 }
 
 # Files whose content we skip (binary, compiled, or logs)
@@ -62,7 +62,7 @@ def _all_source_files():
 
 
 def _digits_from_formatted(match: re.Match) -> str:
-    """Collapse a formatted match (e.g. +420 778 622 334) to digit string."""
+    """Collapse a formatted match (e.g. +420 797 669 633) to digit string."""
     return '420' + match.group(1) + match.group(2) + match.group(3)
 
 
@@ -99,27 +99,32 @@ def test_no_disallowed_phone_numbers():
         pytest.fail(f'Disallowed phone numbers found:\n{msg}')
 
 
-def test_soukenicka_number_in_footer_template():
-    """The footer partial must link to the Soukenická tel: number."""
-    footer = (ROOT / 'templates' / 'partials' / '_footer.html').read_text(encoding='utf-8')
-    assert 'tel:+420778622334' in footer, 'Footer must link to tel:+420778622334 (Soukenická)'
-    assert '+420 778 622 334' in footer, 'Footer must display +420 778 622 334'
-
-
-def test_opletova_number_in_footer_template():
-    """The footer partial must also link to the Opletalova tel: number."""
+def test_opletalova_number_in_footer_template():
+    """The footer partial must link to the Opletalova tel: number."""
     footer = (ROOT / 'templates' / 'partials' / '_footer.html').read_text(encoding='utf-8')
     assert 'tel:+420797669633' in footer, 'Footer must link to tel:+420797669633 (Opletalova)'
     assert '+420 797 669 633' in footer, 'Footer must display +420 797 669 633'
 
 
-def test_both_numbers_in_contacts_template():
-    """The contacts page must display both studio phone numbers."""
+def test_soukenicka_number_absent_from_footer():
+    """The retired Soukenická number must not appear in the footer."""
+    footer = (ROOT / 'templates' / 'partials' / '_footer.html').read_text(encoding='utf-8')
+    assert '420778622334' not in footer.replace(' ', '').replace('+', '')
+    assert '778 622 334' not in footer
+
+
+def test_opletalova_number_in_contacts_template():
+    """The contacts page must display the Opletalova phone number."""
     contacts = (ROOT / 'templates' / 'contacts' / 'index.html').read_text(encoding='utf-8')
-    assert 'tel:+420778622334' in contacts, 'Contacts must link to Soukenická'
     assert 'tel:+420797669633' in contacts, 'Contacts must link to Opletalova'
-    assert '+420 778 622 334' in contacts
     assert '+420 797 669 633' in contacts
+
+
+def test_soukenicka_number_absent_from_contacts():
+    """The retired Soukenická number must not appear on the contacts page."""
+    contacts = (ROOT / 'templates' / 'contacts' / 'index.html').read_text(encoding='utf-8')
+    assert '778622334' not in contacts.replace(' ', '')
+    assert '778 622 334' not in contacts
 
 
 def test_old_main_number_absent_from_footer():
@@ -135,16 +140,17 @@ def test_old_main_number_absent_from_contacts():
     assert '607365598' not in contacts.replace(' ', '')
 
 
-def test_whatsapp_utils_uses_soukenicka_by_default():
-    """build_whatsapp_url() must target Soukenická (778) by default."""
+def test_whatsapp_utils_uses_opletalova_by_default():
+    """build_whatsapp_url() must target Opletalova (797) by default."""
     from apps.booking.utils import build_whatsapp_url
     # Pass lang explicitly to avoid needing Django i18n initialised
     url = build_whatsapp_url(lang='cs')
-    assert '420778622334' in url, f'Expected Soukenická (420778622334) in wa.me URL, got: {url}'
+    assert '420797669633' in url, f'Expected Opletalova (420797669633) in wa.me URL, got: {url}'
     assert '420607365598' not in url
+    assert '420778622334' not in url
 
 
-def test_whatsapp_utils_uses_opletova():
+def test_whatsapp_utils_uses_opletalova_explicit():
     """build_whatsapp_url() must target Opletalova (797) when studio=opletalova."""
     from apps.booking.utils import build_whatsapp_url
     # Pass lang explicitly to avoid needing Django i18n initialised
@@ -160,16 +166,14 @@ def test_phone_constants_no_main():
 
 
 def test_phone_constants_allowed_set():
-    """ALLOWED_PHONES_DIGITS must contain exactly the two studio numbers."""
+    """ALLOWED_PHONES_DIGITS must contain exactly the one Opletalova number."""
     from apps.core.phone_constants import ALLOWED_PHONES_DIGITS
-    assert ALLOWED_PHONES_DIGITS == {'420778622334', '420797669633'}
+    assert ALLOWED_PHONES_DIGITS == {'420797669633'}
 
 
-def test_schema_local_business_has_two_numbers():
-    """schema_local_business JSON-LD must carry both telephone numbers."""
-    # We can't render via test client without a full Django setup, but we can
-    # import the template tag and check that it uses the two-number list.
+def test_schema_local_business_has_opletalova():
+    """schema_local_business JSON-LD must carry the Opletalova telephone number."""
     from apps.core.templatetags.seo_tags import SITE_ORIGIN  # noqa
     import apps.core.phone_constants as pc
-    assert pc.PHONE_SOUKENICKA in ['+420 778 622 334']
-    assert pc.PHONE_OPLETALOVA in ['+420 797 669 633']
+    assert pc.PHONE_OPLETALOVA == '+420 797 669 633'
+    assert '778' not in pc.PHONE_OPLETALOVA

@@ -1,4 +1,4 @@
-import os
+﻿import os
 from pathlib import Path
 
 import dj_database_url
@@ -217,8 +217,7 @@ LOGGING = {
 
 # SITE_WHATSAPP removed 2026-12-08 — phone numbers are now hard-coded in
 # apps/core/phone_constants.py and must not come from env/admin/DB.
-# The two studio numbers (Soukenická 778 622 334, Opletalova 797 669 633)
-# are the only numbers that may appear on the website.
+# Only Opletalova +420 797 669 633 may appear on the website (owner decision 2026-12-12).
 
 from apps.core.unfold_config import UNFOLD  # noqa: E402
 
