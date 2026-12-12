@@ -1,14 +1,14 @@
 """
 Middleware phone-scrub tests: PhoneScrubMiddleware uses phone_scrub.scrub_phones
-(a whitelist — ANY Czech number other than the two studios is rewritten).
+(a whitelist — ANY Czech number other than the Opletalova studio is rewritten).
 
 Covers:
- - Foreign number in tel: href → rewritten to first studio (Soukenická), status unchanged
+ - Foreign number in tel: href → rewritten to Opletalova, status unchanged
  - Foreign number in wa.me href → rewritten
  - Foreign number in visible text → rewritten (same notation)
  - Unrelated Czech number (+420 731 234 567) is also rewritten (whitelist, not blacklist)
  - Digit runs that must NOT be matched: image URLs, long IDs, prices "1 420 Kč"
- - Allowed numbers are passed through unchanged
+ - Allowed number is passed through unchanged
  - Admin path is not touched
  - Exception inside scrub returns original response
 """
@@ -19,9 +19,8 @@ from django.test import RequestFactory
 
 from apps.core.middleware import PhoneScrubMiddleware
 from apps.core.phone_constants import (
-    PHONE_SOUKENICKA_TEL,   # tel:+420778622334
-    PHONE_SOUKENICKA_WA,    # 420778622334
-    PHONE_SOUKENICKA,       # +420 778 622 334
+    PHONE_OPLETALOVA_TEL,   # tel:+420797669633
+    PHONE_OPLETALOVA_WA,    # 420797669633
     PHONE_OPLETALOVA,       # +420 797 669 633
     ALLOWED_NATIONALS,
 )
@@ -41,12 +40,12 @@ def _scrub(path: str, html: str, status: int = 200):
 
 
 def test_foreign_tel_href_replaced():
-    """A foreign tel: href is rewritten to Soukenická; status not changed."""
+    """A foreign tel: href is rewritten to Opletalova; status not changed."""
     resp = _scrub("/test/", '<a href="tel:+420607365598">Call us</a>')
     body = resp.content.decode()
     assert resp.status_code == 200
     assert "tel:+420607365598" not in body
-    assert PHONE_SOUKENICKA_TEL in body
+    assert PHONE_OPLETALOVA_TEL in body
     assert "Call us" in body
     assert foreign_phones(body, ALLOWED_NATIONALS) == set()
 
@@ -56,7 +55,7 @@ def test_foreign_wa_me_href_replaced():
     resp = _scrub("/test/", '<a href="https://wa.me/420607365598?text=hello">WA</a>')
     body = resp.content.decode()
     assert "420607365598" not in body
-    assert PHONE_SOUKENICKA_WA in body
+    assert PHONE_OPLETALOVA_WA in body
     assert foreign_phones(body, ALLOWED_NATIONALS) == set()
 
 
@@ -89,10 +88,10 @@ def test_combined_tel_and_text():
     assert foreign_phones(body, ALLOWED_NATIONALS) == set()
 
 
-def test_allowed_numbers_unchanged():
-    """The two allowed numbers must pass through completely unmodified."""
+def test_allowed_number_unchanged():
+    """The Opletalova number must pass through completely unmodified."""
     html = (
-        '<a href="tel:+420778622334">+420 778 622 334</a>'
+        '<a href="tel:+420797669633">+420 797 669 633</a>'
         '<a href="https://wa.me/420797669633">WA Opletalova</a>'
         '<p>+420 797 669 633</p>'
     )

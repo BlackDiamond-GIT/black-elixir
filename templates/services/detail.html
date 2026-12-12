@@ -45,9 +45,6 @@
         <div class="detail-actions detail-actions--hero">
           <a href="{% url 'booking_clicks:whatsapp_general' %}?placement=service_detail_hero"
              class="btn btn--primary"
-             data-chooser
-             data-chooser-soukenicka="{% url 'booking_clicks:whatsapp_general' %}?placement=service_detail_hero&studio=soukenicka"
-             data-chooser-opletalova="{% url 'booking_clicks:whatsapp_general' %}?placement=service_detail_hero&studio=opletalova"
              rel="noopener noreferrer">{% trans 'Book Now' %}</a>
           <a href="{% url 'pages:prices' %}" class="btn btn--ghost">{% trans 'Full price list' %}</a>
         </div>
@@ -98,9 +95,6 @@
     <div class="detail-actions reveal vis">
       <a href="{% url 'booking_clicks:whatsapp_general' %}?placement=service_detail_cta"
          class="btn btn--primary"
-         data-chooser
-         data-chooser-soukenicka="{% url 'booking_clicks:whatsapp_general' %}?placement=service_detail_cta&studio=soukenicka"
-         data-chooser-opletalova="{% url 'booking_clicks:whatsapp_general' %}?placement=service_detail_cta&studio=opletalova"
          rel="noopener noreferrer">{% trans 'Book Online' %}</a>
       <a href="{% url 'pages:contacts' %}" class="btn btn--ghost">{% trans 'Contact' %}</a>
     </div>
