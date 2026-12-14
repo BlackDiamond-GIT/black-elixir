@@ -182,14 +182,14 @@ const NETWORK_SALONS = [
     name:  'Black Elixir Vinohrady',
     addr:  { cs:'MĂˇnesova 28\nPraha 2, 120 00', en:'28 MĂˇnesova\nPrague 2, 120 00', ru:'MĂˇnesova 28\nĐźŃ€Đ°ĐłĐ° 2, 120 00' },
     hours: { cs:'DennÄ› od 9:00 do 5:00 rĂˇno', en:'Daily from 9 AM to 5 AM', ru:'Đ•Đ¶ĐµĐ´Đ˝ĐµĐ˛Đ˝Đľ Ń 9:00 Đ´Đľ 5:00 ŃŃ‚Ń€Đ°' },
-    phone: '+420 797 669 633',
+    phone: '+420 776 599 705',
   },
   {
     badge: 'Praha 6',
     name:  'Black Elixir Dejvice',
     addr:  { cs:'DejvickĂˇ 14\nPraha 6, 160 00', en:'14 DejvickĂˇ\nPrague 6, 160 00', ru:'DejvickĂˇ 14\nĐźŃ€Đ°ĐłĐ° 6, 160 00' },
     hours: { cs:'DennÄ› od 9:00 do 5:00 rĂˇno', en:'Daily from 9 AM to 5 AM', ru:'Đ•Đ¶ĐµĐ´Đ˝ĐµĐ˛Đ˝Đľ Ń 9:00 Đ´Đľ 5:00 ŃŃ‚Ń€Đ°' },
-    phone: '+420 797 669 633',
+    phone: '+420 776 599 705',
   },
 ];
 
