@@ -141,7 +141,7 @@ def test_old_main_number_absent_from_contacts():
 
 
 def test_whatsapp_utils_uses_opletalova_by_default():
-    """build_whatsapp_url() must target Opletalova (797) by default."""
+    """build_whatsapp_url() must target Opletalova (776) by default."""
     from apps.booking.utils import build_whatsapp_url
     # Pass lang explicitly to avoid needing Django i18n initialised
     url = build_whatsapp_url(lang='cs')
@@ -151,7 +151,7 @@ def test_whatsapp_utils_uses_opletalova_by_default():
 
 
 def test_whatsapp_utils_uses_opletalova_explicit():
-    """build_whatsapp_url() must target Opletalova (797) when studio=opletalova."""
+    """build_whatsapp_url() must target Opletalova (776) when studio=opletalova."""
     from apps.booking.utils import build_whatsapp_url
     # Pass lang explicitly to avoid needing Django i18n initialised
     url = build_whatsapp_url(studio='opletalova', lang='cs')
