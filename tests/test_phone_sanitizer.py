@@ -19,9 +19,9 @@ from django.test import RequestFactory
 
 from apps.core.middleware import PhoneScrubMiddleware
 from apps.core.phone_constants import (
-    PHONE_OPLETALOVA_TEL,   # tel:+420776599705
-    PHONE_OPLETALOVA_WA,    # 420776599705
-    PHONE_OPLETALOVA,       # +420 776 599 705
+    PHONE_OPLETALOVA_TEL,   # tel:+420797669633
+    PHONE_OPLETALOVA_WA,    # 420797669633
+    PHONE_OPLETALOVA,       # +420 797 669 633
     ALLOWED_NATIONALS,
 )
 from apps.core.phone_scrub import foreign_phones
@@ -91,9 +91,9 @@ def test_combined_tel_and_text():
 def test_allowed_number_unchanged():
     """The Opletalova number must pass through completely unmodified."""
     html = (
-        '<a href="tel:+420776599705">+420 776 599 705</a>'
-        '<a href="https://wa.me/420776599705">WA Opletalova</a>'
-        '<p>+420 776 599 705</p>'
+        '<a href="tel:+420797669633">+420 797 669 633</a>'
+        '<a href="https://wa.me/420797669633">WA Opletalova</a>'
+        '<p>+420 797 669 633</p>'
     )
     resp = _scrub("/", html)
     body = resp.content.decode()
@@ -172,17 +172,3 @@ def test_content_length_updated_after_rewrite():
     assert foreign_phones(body, ALLOWED_NATIONALS) == set()
     if result.has_header("Content-Length"):
         assert result["Content-Length"] == str(len(result.content))
-
-
-def test_old_opletalova_number_replaced():
-    """The old Opletalova number (misused, retired 2026-12-14) is foreign in every notation."""
-    html = (
-        '<a href="tel:+420797669633">+420 797 669 633</a>'
-        '<a href="https://wa.me/420797669633?text=x">WA</a>'
-        '<p>797-669-633</p>'
-    )
-    resp = _scrub("/", html)
-    body = resp.content.decode()
-    assert "797669633" not in body.replace(" ", "").replace("-", "")
-    assert PHONE_OPLETALOVA_TEL in body
-    assert foreign_phones(body, ALLOWED_NATIONALS) == set()

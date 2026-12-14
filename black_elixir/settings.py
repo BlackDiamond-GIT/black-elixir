@@ -217,8 +217,7 @@ LOGGING = {
 
 # SITE_WHATSAPP removed 2026-12-08 — phone numbers are now hard-coded in
 # apps/core/phone_constants.py and must not come from env/admin/DB.
-# Only Opletalova +420 776 599 705 may appear on the website (owner decision 2026-12-12,
-# new number since 2026-12-14).
+# Only Opletalova +420 797 669 633 may appear on the website (owner decision 2026-12-12).
 
 from apps.core.unfold_config import UNFOLD  # noqa: E402
 

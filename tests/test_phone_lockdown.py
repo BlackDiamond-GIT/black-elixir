@@ -2,7 +2,7 @@
 Guard tests: phone number lockdown.
 
 Owner decision 2026-12-12: exactly ONE number may appear anywhere.
-  Opletalova — +420 776 599 705 (wa.me/420776599705)
+  Opletalova — +420 797 669 633 (wa.me/420797669633)
 
 The Soukenická number +420 778 622 334 is retired and must not appear.
 The old number +420 607 365 598 must NOT appear anywhere on the website.
@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Exactly the one allowed digit sequence (no spaces, no +)
 ALLOWED = {
-    '420776599705',
+    '420797669633',
 }
 
 # Files / dirs that are intentionally excluded from the scan
@@ -62,7 +62,7 @@ def _all_source_files():
 
 
 def _digits_from_formatted(match: re.Match) -> str:
-    """Collapse a formatted match (e.g. +420 776 599 705) to digit string."""
+    """Collapse a formatted match (e.g. +420 797 669 633) to digit string."""
     return '420' + match.group(1) + match.group(2) + match.group(3)
 
 
@@ -102,8 +102,8 @@ def test_no_disallowed_phone_numbers():
 def test_opletalova_number_in_footer_template():
     """The footer partial must link to the Opletalova tel: number."""
     footer = (ROOT / 'templates' / 'partials' / '_footer.html').read_text(encoding='utf-8')
-    assert 'tel:+420776599705' in footer, 'Footer must link to tel:+420776599705 (Opletalova)'
-    assert '+420 776 599 705' in footer, 'Footer must display +420 776 599 705'
+    assert 'tel:+420797669633' in footer, 'Footer must link to tel:+420797669633 (Opletalova)'
+    assert '+420 797 669 633' in footer, 'Footer must display +420 797 669 633'
 
 
 def test_soukenicka_number_absent_from_footer():
@@ -116,8 +116,8 @@ def test_soukenicka_number_absent_from_footer():
 def test_opletalova_number_in_contacts_template():
     """The contacts page must display the Opletalova phone number."""
     contacts = (ROOT / 'templates' / 'contacts' / 'index.html').read_text(encoding='utf-8')
-    assert 'tel:+420776599705' in contacts, 'Contacts must link to Opletalova'
-    assert '+420 776 599 705' in contacts
+    assert 'tel:+420797669633' in contacts, 'Contacts must link to Opletalova'
+    assert '+420 797 669 633' in contacts
 
 
 def test_soukenicka_number_absent_from_contacts():
@@ -141,21 +141,21 @@ def test_old_main_number_absent_from_contacts():
 
 
 def test_whatsapp_utils_uses_opletalova_by_default():
-    """build_whatsapp_url() must target Opletalova (776) by default."""
+    """build_whatsapp_url() must target Opletalova (797) by default."""
     from apps.booking.utils import build_whatsapp_url
     # Pass lang explicitly to avoid needing Django i18n initialised
     url = build_whatsapp_url(lang='cs')
-    assert '420776599705' in url, f'Expected Opletalova (420776599705) in wa.me URL, got: {url}'
+    assert '420797669633' in url, f'Expected Opletalova (420797669633) in wa.me URL, got: {url}'
     assert '420607365598' not in url
     assert '420778622334' not in url
 
 
 def test_whatsapp_utils_uses_opletalova_explicit():
-    """build_whatsapp_url() must target Opletalova (776) when studio=opletalova."""
+    """build_whatsapp_url() must target Opletalova (797) when studio=opletalova."""
     from apps.booking.utils import build_whatsapp_url
     # Pass lang explicitly to avoid needing Django i18n initialised
     url = build_whatsapp_url(studio='opletalova', lang='cs')
-    assert '420776599705' in url, f'Expected Opletalova (420776599705) in wa.me URL, got: {url}'
+    assert '420797669633' in url, f'Expected Opletalova (420797669633) in wa.me URL, got: {url}'
 
 
 def test_phone_constants_no_main():
@@ -168,26 +168,12 @@ def test_phone_constants_no_main():
 def test_phone_constants_allowed_set():
     """ALLOWED_PHONES_DIGITS must contain exactly the one Opletalova number."""
     from apps.core.phone_constants import ALLOWED_PHONES_DIGITS
-    assert ALLOWED_PHONES_DIGITS == {'420776599705'}
+    assert ALLOWED_PHONES_DIGITS == {'420797669633'}
 
 
 def test_schema_local_business_has_opletalova():
     """schema_local_business JSON-LD must carry the Opletalova telephone number."""
     from apps.core.templatetags.seo_tags import SITE_ORIGIN  # noqa
     import apps.core.phone_constants as pc
-    assert pc.PHONE_OPLETALOVA == '+420 776 599 705'
+    assert pc.PHONE_OPLETALOVA == '+420 797 669 633'
     assert '778' not in pc.PHONE_OPLETALOVA
-
-
-def test_old_opletalova_number_absent_from_source():
-    """The old Opletalova number +420 797 669 633 (misused, retired 2026-12-14) is gone."""
-    old = re.compile(r'797[^0-9]{0,8}669[^0-9]{0,8}633')
-    hits = []
-    for filepath in _all_source_files():
-        try:
-            text = filepath.read_text(encoding='utf-8', errors='replace')
-        except OSError:
-            continue
-        if old.search(text):
-            hits.append(str(filepath.relative_to(ROOT)))
-    assert hits == [], f'Old Opletalova number found in: {hits}'
